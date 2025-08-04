@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sell a Book</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <img src="logo.png" alt="ReRead Logo" class="logo">
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="seller.html">Sell a Book</a>
+        <a href="buyer.html">Buy a Book</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section>
+    <h2>Sell Your Book</h2>
+    <form id="sellForm">
+        <label>Book Name:</label>
+        <input type="text" id="bookName" required>
+        <label>MRP (₹):</label>
+        <input type="number" id="bookMRP" required>
+        <p id="sellPrice"></p>
+        <button type="submit">Add Book for Sale</button>
+    </form>
+</section>
+<script>
+const bookNameInput = document.getElementById('bookName');
+const bookMRPInput = document.getElementById('bookMRP');
+const sellPriceDisplay = document.getElementById('sellPrice');
+bookMRPInput.addEventListener('input', () => {
+    let mrp = parseFloat(bookMRPInput.value);
+    if(!isNaN(mrp)) {
+        sellPriceDisplay.textContent = "You will get ₹" + (mrp * 0.25).toFixed(2);
+    }
+});
+document.getElementById('sellForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    let bookName = bookNameInput.value.trim();
+    let mrp = parseFloat(bookMRPInput.value);
+    if(bookName && !isNaN(mrp)) {
+        let books = JSON.parse(localStorage.getItem('books')) || [];
+        books.push({ name: bookName, mrp: mrp });
+        localStorage.setItem('books', JSON.stringify(books));
+        alert("Book added for sale!");
+        bookNameInput.value = "";
+        bookMRPInput.value = "";
+        sellPriceDisplay.textContent = "";
+    }
+});
+</script>
+</body>
+</html>

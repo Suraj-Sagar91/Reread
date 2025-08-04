@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buy a Book</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <img src="logo.png" alt="ReRead Logo" class="logo">
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="seller.html">Sell a Book</a>
+        <a href="buyer.html">Buy a Book</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section>
+    <h2>Buy Books at 50% MRP</h2>
+    <input type="text" id="search" placeholder="Search by book name...">
+    <div id="bookList"></div>
+</section>
+<script>
+function displayBooks(filter="") {
+    let books = JSON.parse(localStorage.getItem('books')) || [];
+    let list = document.getElementById('bookList');
+    list.innerHTML = "";
+    books
+    .filter(b => b.name.toLowerCase().includes(filter.toLowerCase()))
+    .forEach(book => {
+        let div = document.createElement('div');
+        div.classList.add('bookCard');
+        div.innerHTML = `<h3>${book.name}</h3><p>Price: ₹${(book.mrp * 0.50).toFixed(2)}</p>`;
+        list.appendChild(div);
+    });
+}
+document.getElementById('search').addEventListener('input', function() {
+    displayBooks(this.value);
+});
+displayBooks();
+</script>
+</body>
+</html>
